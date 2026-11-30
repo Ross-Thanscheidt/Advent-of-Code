@@ -210,6 +210,7 @@ namespace Advent_of_Code
                 IYear12? year = YearSelection.Value switch
                 {
                     2025 => new Year_2025(),
+                    2026 => new Year_2026(),
                     _ => null
                 };
 
