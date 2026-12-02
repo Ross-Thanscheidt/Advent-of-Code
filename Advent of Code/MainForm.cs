@@ -9,7 +9,7 @@ namespace Advent_of_Code
 
         const string INPUT_YEAR_FOLDER = @"..\..\..\..\..\..\Private\Advent-of-Code-Input\Advent of Code\Year {0}";
         const string INPUT_YEAR_FOLDER_TEST = @"..\..\..\Year {0}";
-        const string INPUT_FILE_FORMAT = @"\Input{0}{1}\Day_{2:00}{3}{4}.txt";
+        const string INPUT_FILE_FORMAT = @"\Input{0}{1}\Day_{2:00}{3}{4}{5}.txt";
 
         public MainForm()
         {
@@ -27,12 +27,18 @@ namespace Advent_of_Code
             }
         }
 
+        private void ShowVersionSelection(bool showSelection = true)
+        {
+            VersionLabel.Visible = showSelection;
+            VersionSelection.Visible = showSelection;
+        }
+
         private string Input_Year_Folder(decimal Year)
         {
             return String.Format(Environment.ExpandEnvironmentVariables(UseTestInput.Checked ? INPUT_YEAR_FOLDER_TEST : INPUT_YEAR_FOLDER), Year);
         }
 
-        private string Input_Filename(decimal year, decimal day, int part = 0, bool answer = false)
+        private string Input_Filename(decimal year, decimal day, int part = 0, decimal version = 0, bool answer = false)
         {
             return Input_Year_Folder(year) +
                 String.Format(
@@ -41,6 +47,7 @@ namespace Advent_of_Code
                     answer ? @"\Answers" : "",
                     day,
                     part > 0 ? "_Part" + part : "",
+                    version > 0 ? "_Version" + version : "",
                     answer ? "_Answer" : "");
         }
 
@@ -48,12 +55,14 @@ namespace Advent_of_Code
         {
             decimal year = YearSelection.Value;
             decimal day = DaySelection.Value;
-            string inputFilename = Input_Filename(year, day);
+            int part = UseInputPart1.Visible ? UseInputPart1.Checked ? 1 : 2 : 0;
+            decimal version = VersionSelection.Visible ? VersionSelection.Value : 0;
+            string inputFilename = Input_Filename(year, day, part, version);
 
             if (!File.Exists(inputFilename))
             {
-                if (File.Exists(Input_Filename(year, day, 1)) &&
-                    File.Exists(Input_Filename(year, day, 2)))
+                if ((File.Exists(Input_Filename(year, day, 1)) || (File.Exists(Input_Filename(year, day, 1, 1)))) &&
+                    (File.Exists(Input_Filename(year, day, 2)) || (File.Exists(Input_Filename(year, day, 2, 1)))))
                 {
                     if (!UseInputPart1.Visible)
                     {
@@ -61,7 +70,32 @@ namespace Advent_of_Code
                         UseInputPart1.Checked = true;
                     }
 
-                    inputFilename = Input_Filename(year, day, UseInputPart1.Checked ? 1 : 2);
+                    part = UseInputPart1.Checked ? 1 : 2;
+
+                    if (File.Exists(Input_Filename(year, day, part, 1)))
+                    {
+                        if (!VersionSelection.Visible)
+                        {
+                            ShowVersionSelection();
+                            VersionSelection.Value = 1;
+                        }
+
+                        for (int max = 1; File.Exists(Input_Filename(year, day, part, max)); max++)
+                        {
+                            VersionSelection.Maximum = max;
+                        }
+                    }
+                    else
+                    {
+                        if (VersionSelection.Visible)
+                        {
+                            ShowVersionSelection(false);
+                        }
+                    }
+
+                    version = VersionSelection.Visible ? VersionSelection.Value : 0;
+
+                    inputFilename = Input_Filename(year, day, part, version);
                 }
             }
 
@@ -69,7 +103,12 @@ namespace Advent_of_Code
 
             ExpectedAnswerTextBox.Text = "";
 
-            string answerFilename = Input_Filename(year, day, 1, answer: true);
+            string answerFilename = Input_Filename(year, day, 1, version, answer: true);
+
+            if (!File.Exists(answerFilename))
+            {
+                answerFilename = Input_Filename(year, day, 1, UseInputPart1.Checked ? version : 1, answer: true);
+            }
 
             if ((!UseInputPart1.Visible || (UseInputPart1.Visible && UseInputPart1.Checked)) && File.Exists(answerFilename))
             {
@@ -77,6 +116,11 @@ namespace Advent_of_Code
             }
 
             answerFilename = Input_Filename(year, day, 2, answer: true);
+
+            if (!File.Exists(answerFilename))
+            {
+                answerFilename = Input_Filename(year, day, 2, UseInputPart2.Checked ? version : 1, answer: true);
+            }
 
             if ((!UseInputPart1.Visible || (UseInputPart1.Visible && UseInputPart2.Checked)) && File.Exists(answerFilename))
             {
@@ -92,6 +136,7 @@ namespace Advent_of_Code
         private void YearSelection_ValueChanged(object sender, EventArgs e)
         {
             ShowInputPartSelection(false);
+            ShowVersionSelection(false);
             UpdateInputTextBoxText();
             OutputTextBox.Text = "";
 
@@ -101,6 +146,7 @@ namespace Advent_of_Code
         private void DaySelection_ValueChanged(object sender, EventArgs e)
         {
             ShowInputPartSelection(false);
+            ShowVersionSelection(false);
             UpdateInputTextBoxText();
             OutputTextBox.Text = "";
         }
@@ -108,6 +154,7 @@ namespace Advent_of_Code
         private void UseTestInput_CheckedChanged(object sender, EventArgs e)
         {
             ShowInputPartSelection(false);
+            ShowVersionSelection(false);
             UpdateInputTextBoxText();
             OutputTextBox.Text = "";
         }
@@ -120,6 +167,12 @@ namespace Advent_of_Code
         }
 
         private void UseInputPart2_CheckedChanged(object sender, EventArgs e)
+        {
+            UpdateInputTextBoxText();
+            OutputTextBox.Text = "";
+        }
+
+        private void VersionSelection_ValueChanged(object sender, EventArgs e)
         {
             UpdateInputTextBoxText();
             OutputTextBox.Text = "";

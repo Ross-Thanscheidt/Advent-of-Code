@@ -42,26 +42,28 @@
             UseInputPart2 = new RadioButton();
             ExpectedAnswerTextBox = new TextBox();
             ExpectedAnswerLabel = new Label();
+            VersionLabel = new Label();
+            VersionSelection = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)DaySelection).BeginInit();
             ((System.ComponentModel.ISupportInitialize)YearSelection).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)VersionSelection).BeginInit();
             SuspendLayout();
             // 
             // DaySelection
             // 
-            DaySelection.Location = new Point(148, 9);
-            DaySelection.Margin = new Padding(3, 2, 3, 2);
+            DaySelection.Location = new Point(169, 12);
             DaySelection.Maximum = new decimal(new int[] { 25, 0, 0, 0 });
             DaySelection.Name = "DaySelection";
-            DaySelection.Size = new Size(50, 23);
+            DaySelection.Size = new Size(57, 27);
             DaySelection.TabIndex = 8;
             DaySelection.ValueChanged += DaySelection_ValueChanged;
             // 
             // DayLabel
             // 
             DayLabel.AutoSize = true;
-            DayLabel.Location = new Point(112, 10);
+            DayLabel.Location = new Point(128, 13);
             DayLabel.Name = "DayLabel";
-            DayLabel.Size = new Size(27, 15);
+            DayLabel.Size = new Size(35, 20);
             DayLabel.TabIndex = 7;
             DayLabel.Text = "&Day";
             // 
@@ -69,53 +71,50 @@
             // 
             InputTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             InputTextBox.Font = new Font("Cascadia Mono", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            InputTextBox.Location = new Point(10, 55);
-            InputTextBox.Margin = new Padding(3, 2, 3, 2);
+            InputTextBox.Location = new Point(11, 73);
             InputTextBox.Multiline = true;
             InputTextBox.Name = "InputTextBox";
             InputTextBox.ScrollBars = ScrollBars.Both;
-            InputTextBox.Size = new Size(1251, 153);
-            InputTextBox.TabIndex = 13;
+            InputTextBox.Size = new Size(1429, 203);
+            InputTextBox.TabIndex = 15;
             InputTextBox.WordWrap = false;
             // 
             // InputLabel
             // 
             InputLabel.AutoSize = true;
-            InputLabel.Location = new Point(8, 38);
+            InputLabel.Location = new Point(9, 51);
             InputLabel.Name = "InputLabel";
-            InputLabel.Size = new Size(35, 15);
-            InputLabel.TabIndex = 12;
+            InputLabel.Size = new Size(43, 20);
+            InputLabel.TabIndex = 14;
             InputLabel.Text = "&Input";
             // 
             // OutputTextBox
             // 
             OutputTextBox.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             OutputTextBox.Font = new Font("Courier New", 9F);
-            OutputTextBox.Location = new Point(13, 241);
-            OutputTextBox.Margin = new Padding(3, 2, 3, 2);
+            OutputTextBox.Location = new Point(15, 321);
             OutputTextBox.Multiline = true;
             OutputTextBox.Name = "OutputTextBox";
             OutputTextBox.ScrollBars = ScrollBars.Both;
-            OutputTextBox.Size = new Size(1251, 150);
+            OutputTextBox.Size = new Size(1429, 199);
             OutputTextBox.TabIndex = 2;
             // 
             // OutputLabel
             // 
             OutputLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             OutputLabel.AutoSize = true;
-            OutputLabel.Location = new Point(10, 221);
+            OutputLabel.Location = new Point(11, 295);
             OutputLabel.Name = "OutputLabel";
-            OutputLabel.Size = new Size(45, 15);
+            OutputLabel.Size = new Size(55, 20);
             OutputLabel.TabIndex = 1;
             OutputLabel.Text = "&Output";
             // 
             // GoButton
             // 
             GoButton.Anchor = AnchorStyles.Bottom;
-            GoButton.Location = new Point(563, 212);
-            GoButton.Margin = new Padding(3, 2, 3, 2);
+            GoButton.Location = new Point(643, 283);
             GoButton.Name = "GoButton";
-            GoButton.Size = new Size(120, 25);
+            GoButton.Size = new Size(137, 33);
             GoButton.TabIndex = 0;
             GoButton.Text = "&Go";
             GoButton.UseVisualStyleBackColor = true;
@@ -124,20 +123,19 @@
             // YearLabel
             // 
             YearLabel.AutoSize = true;
-            YearLabel.Location = new Point(13, 10);
+            YearLabel.Location = new Point(15, 13);
             YearLabel.Name = "YearLabel";
-            YearLabel.Size = new Size(29, 15);
+            YearLabel.Size = new Size(37, 20);
             YearLabel.TabIndex = 5;
             YearLabel.Text = "&Year";
             // 
             // YearSelection
             // 
-            YearSelection.Location = new Point(49, 9);
-            YearSelection.Margin = new Padding(3, 2, 3, 2);
+            YearSelection.Location = new Point(56, 12);
             YearSelection.Maximum = new decimal(new int[] { 2021, 0, 0, 0 });
             YearSelection.Minimum = new decimal(new int[] { 2021, 0, 0, 0 });
             YearSelection.Name = "YearSelection";
-            YearSelection.Size = new Size(50, 23);
+            YearSelection.Size = new Size(57, 27);
             YearSelection.TabIndex = 6;
             YearSelection.Value = new decimal(new int[] { 2021, 0, 0, 0 });
             YearSelection.ValueChanged += YearSelection_ValueChanged;
@@ -147,10 +145,9 @@
             UseTestInput.AutoSize = true;
             UseTestInput.Checked = true;
             UseTestInput.CheckState = CheckState.Checked;
-            UseTestInput.Location = new Point(223, 10);
-            UseTestInput.Margin = new Padding(3, 2, 3, 2);
+            UseTestInput.Location = new Point(255, 13);
             UseTestInput.Name = "UseTestInput";
-            UseTestInput.Size = new Size(100, 19);
+            UseTestInput.Size = new Size(123, 24);
             UseTestInput.TabIndex = 9;
             UseTestInput.Text = "Use &Test Input";
             UseTestInput.UseVisualStyleBackColor = true;
@@ -160,10 +157,9 @@
             // 
             UseInputPart1.AutoSize = true;
             UseInputPart1.Checked = true;
-            UseInputPart1.Location = new Point(351, 10);
-            UseInputPart1.Margin = new Padding(3, 2, 3, 2);
+            UseInputPart1.Location = new Point(401, 11);
             UseInputPart1.Name = "UseInputPart1";
-            UseInputPart1.Size = new Size(55, 19);
+            UseInputPart1.Size = new Size(67, 24);
             UseInputPart1.TabIndex = 10;
             UseInputPart1.TabStop = true;
             UseInputPart1.Text = "Part &1";
@@ -173,10 +169,9 @@
             // UseInputPart2
             // 
             UseInputPart2.AutoSize = true;
-            UseInputPart2.Location = new Point(415, 10);
-            UseInputPart2.Margin = new Padding(3, 2, 3, 2);
+            UseInputPart2.Location = new Point(474, 13);
             UseInputPart2.Name = "UseInputPart2";
-            UseInputPart2.Size = new Size(55, 19);
+            UseInputPart2.Size = new Size(67, 24);
             UseInputPart2.TabIndex = 11;
             UseInputPart2.Text = "Part &2";
             UseInputPart2.UseVisualStyleBackColor = true;
@@ -186,29 +181,50 @@
             // 
             ExpectedAnswerTextBox.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             ExpectedAnswerTextBox.Font = new Font("Courier New", 9F);
-            ExpectedAnswerTextBox.Location = new Point(8, 428);
-            ExpectedAnswerTextBox.Margin = new Padding(3, 2, 3, 2);
+            ExpectedAnswerTextBox.Location = new Point(9, 571);
             ExpectedAnswerTextBox.Multiline = true;
             ExpectedAnswerTextBox.Name = "ExpectedAnswerTextBox";
             ExpectedAnswerTextBox.ReadOnly = true;
-            ExpectedAnswerTextBox.Size = new Size(1251, 45);
+            ExpectedAnswerTextBox.Size = new Size(1429, 59);
             ExpectedAnswerTextBox.TabIndex = 4;
             // 
             // ExpectedAnswerLabel
             // 
             ExpectedAnswerLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             ExpectedAnswerLabel.AutoSize = true;
-            ExpectedAnswerLabel.Location = new Point(8, 411);
+            ExpectedAnswerLabel.Location = new Point(9, 548);
             ExpectedAnswerLabel.Name = "ExpectedAnswerLabel";
-            ExpectedAnswerLabel.Size = new Size(96, 15);
+            ExpectedAnswerLabel.Size = new Size(122, 20);
             ExpectedAnswerLabel.TabIndex = 3;
             ExpectedAnswerLabel.Text = "Expected &Answer";
             // 
+            // VersionLabel
+            // 
+            VersionLabel.AutoSize = true;
+            VersionLabel.Location = new Point(562, 13);
+            VersionLabel.Name = "VersionLabel";
+            VersionLabel.Size = new Size(57, 20);
+            VersionLabel.TabIndex = 12;
+            VersionLabel.Text = "&Version";
+            // 
+            // VersionSelection
+            // 
+            VersionSelection.Location = new Point(625, 12);
+            VersionSelection.Maximum = new decimal(new int[] { 25, 0, 0, 0 });
+            VersionSelection.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            VersionSelection.Name = "VersionSelection";
+            VersionSelection.Size = new Size(57, 27);
+            VersionSelection.TabIndex = 13;
+            VersionSelection.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            VersionSelection.ValueChanged += VersionSelection_ValueChanged;
+            // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1271, 482);
+            ClientSize = new Size(1453, 643);
+            Controls.Add(VersionSelection);
+            Controls.Add(VersionLabel);
             Controls.Add(ExpectedAnswerLabel);
             Controls.Add(ExpectedAnswerTextBox);
             Controls.Add(UseInputPart2);
@@ -223,12 +239,12 @@
             Controls.Add(InputTextBox);
             Controls.Add(DayLabel);
             Controls.Add(DaySelection);
-            Margin = new Padding(3, 2, 3, 2);
             Name = "MainForm";
             Text = "Advent of Code - Ross";
             Load += MainForm_Load;
             ((System.ComponentModel.ISupportInitialize)DaySelection).EndInit();
             ((System.ComponentModel.ISupportInitialize)YearSelection).EndInit();
+            ((System.ComponentModel.ISupportInitialize)VersionSelection).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -249,5 +265,7 @@
         private RadioButton UseInputPart2;
         private TextBox ExpectedAnswerTextBox;
         private Label ExpectedAnswerLabel;
+        private Label VersionLabel;
+        private NumericUpDown VersionSelection;
     }
 }
